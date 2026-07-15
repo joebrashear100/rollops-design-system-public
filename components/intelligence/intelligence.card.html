@@ -1,0 +1,61 @@
+<!-- @dsCard group="Components" viewport="700x940" name="Intelligence" subtitle="RollOps Intelligence — Ask, Watch, Nudge, Lead, Suggest, Command" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; padding: 22px; background: var(--canvas); font-family: var(--font-ui); }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .h { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--text-subtle); margin: 6px 0 -2px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+const { AskPanel, WatchInsight, NudgeCard, LeadDraftCard, SmartSuggest, StatReadout } = window.RollOpsDesignSystem_3f2f79;
+const I = (n) => <i data-lucide={n}></i>;
+
+function Demo() {
+  const [q, setQ] = React.useState('How many 30-yard cans are out right now?');
+  React.useEffect(() => { window.lucide && window.lucide.createIcons(); });
+  return (
+    <div className="stack">
+      <AskPanel label="Ask your data" value={q} onChange={setQ} onAsk={() => {}}
+        examples={['How many 30-yard cans are out?', 'Which containers are overdue?', 'What did I gross this week?', "Customers quiet 90+ days?"]}>
+        <div style={{ display: 'flex', gap: 28 }}>
+          <StatReadout label="30-yard cans out" value="14" footnote="of 22 in fleet" />
+          <StatReadout label="Avg days on site" value="9.4" unit="d" mono size="sm" />
+        </div>
+      </AskPanel>
+
+      <p className="h">Watch &amp; nudges</p>
+      <WatchInsight metric="≈ $1,200 in idle rental this week" ctaLabel="Review 3 containers" onCta={() => {}}>
+        <b>30-008</b> has been out <b>95 days</b>. Schedule a pickup to free it up.
+      </WatchInsight>
+      <NudgeCard icon={I('container')} metric="6 idle · 3 unassigned" actionLabel="Hand to office" onAction={() => {}}>
+        <b>6 cans</b> sitting idle in the yard, and <b>3 jobs</b> today still need a driver.
+      </NudgeCard>
+      <NudgeCard icon={I('phone-outgoing')} actionLabel="Draft win-back" owner="your office" onAction={() => {}}>
+        <b>Northside</b> hasn't ordered in <b>92 days</b>. Worth a follow-up call.
+      </NudgeCard>
+
+      <p className="h">Lead assist &amp; suggest driver</p>
+      <LeadDraftCard when="2:14 AM" channel="text"
+        lead={<>New web lead: <b>Mike R.</b> wants a <b>20-yard in Snellville</b> next week.</>}
+        draft="Hi Mike — thanks for reaching out! A 20-yard in Snellville next week runs $385 for 7 days, delivery included. Want me to get you on the schedule?"
+        onSend={() => {}} onEdit={() => {}} onDismiss={() => {}} />
+      <SmartSuggest title={<>Suggest driver: <b>Truck 12 — Marcus</b></>}
+        reason="Already running Cedar Ave — same cluster as the new job" acceptLabel="Accept" onAccept={() => {}} onDismiss={() => {}} />
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>
+</body>
+</html>

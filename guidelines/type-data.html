@@ -1,0 +1,37 @@
+<!-- @dsCard group="Type" viewport="700x180" name="Data & numerals" subtitle="JetBrains Mono — equipment readouts, tabular alignment" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--canvas); font-family: var(--font-ui); display: flex; gap: 32px; }
+  .h { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-caps);
+       color: var(--text-subtle); margin-bottom: 11px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .ids { display: flex; flex-direction: column; gap: 7px; }
+  .ids span { font-size: 15px; color: var(--text-strong); }
+  table { border-collapse: collapse; }
+  td { padding: 3px 0; font-size: 15px; color: var(--text-strong); text-align: right; }
+  td.lab { text-align: left; color: var(--text-muted); font-family: var(--font-ui); font-size: 13px; padding-right: 22px; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="h">Identifiers</div>
+    <div class="ids mono">
+      <span>RO-2240</span>
+      <span>JOB-1184</span>
+      <span>TRK-12 · 8.4 mi</span>
+    </div>
+  </div>
+  <div>
+    <div class="h">Tabular figures align</div>
+    <table>
+      <tr><td class="lab">Maple St</td><td class="mono">6.20</td><td class="mono" style="color:var(--text-muted)">tons</td></tr>
+      <tr><td class="lab">Eastside Yard</td><td class="mono">14.05</td><td class="mono" style="color:var(--text-muted)">tons</td></tr>
+      <tr><td class="lab">Route 9</td><td class="mono">109.80</td><td class="mono" style="color:var(--text-muted)">tons</td></tr>
+    </table>
+  </div>
+</body>
+</html>

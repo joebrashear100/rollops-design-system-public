@@ -1,0 +1,52 @@
+/* ------------------------------------------------------------------
+   RollOps — Base / reset
+   Low-specificity defaults via :where() so components never have to
+   fight these. Consumers get a sensible warm canvas out of the box.
+   ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+:where(html) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:where(body) {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text-body);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+:where(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  color: var(--text-strong);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  margin: 0;
+}
+
+:where(button) { font-family: inherit; }
+
+:where(code, pre, kbd, samp) {
+  font-family: var(--font-mono);
+  font-feature-settings: var(--font-feature-tnum);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-base) 22%, transparent);
+  color: var(--text-strong);
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--accent-500);
+  outline-offset: 2px;
+}
+
+/* Tabular numerals utility — equipment readouts line up */
+.tnum { font-variant-numeric: tabular-nums lining-nums; }

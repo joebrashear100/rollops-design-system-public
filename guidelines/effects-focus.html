@@ -1,0 +1,25 @@
+<!-- @dsCard group="Spacing" viewport="700x150" name="Focus & interaction" subtitle="Accent focus ring · hover wash · 0.5px press" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 22px 20px; background: var(--canvas); font-family: var(--font-ui); display: flex; gap: 30px; align-items: center; }
+  .item { display: flex; flex-direction: column; gap: 10px; }
+  .cap { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .btn { height: 36px; padding: 0 16px; border-radius: var(--radius-md); border: 1px solid transparent;
+         background: var(--accent); color: #fff; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; }
+  .ring { box-shadow: var(--shadow-focus); }
+  .inp { height: 36px; width: 180px; padding: 0 12px; border-radius: var(--radius-md); border: 1px solid var(--accent);
+         box-shadow: var(--shadow-focus); background: var(--surface); display: flex; align-items: center; color: var(--text-strong); font-size: 14px; }
+  .hover { height: 36px; padding: 0 16px; border-radius: var(--radius-md); background: var(--surface-hover);
+           color: var(--text-strong); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; border: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <div class="item"><span class="cap">focus-visible</span><span class="btn ring">Primary</span></div>
+  <div class="item"><span class="cap">input :focus-within</span><span class="inp">RO-2240</span></div>
+  <div class="item"><span class="cap">:hover wash</span><span class="hover">Secondary</span></div>
+</body>
+</html>

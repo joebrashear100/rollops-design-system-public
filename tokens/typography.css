@@ -1,0 +1,52 @@
+/* ------------------------------------------------------------------
+   RollOps — Typography tokens
+   Type carries the hierarchy. Three families, strict roles.
+   ------------------------------------------------------------------ */
+:root {
+  /* --- Families --- */
+  --font-display: 'Space Grotesk', 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-ui:      'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
+
+  /* --- Size scale (UI base = 14px, dense console) --- */
+  --text-2xs: 11px;
+  --text-xs:  12px;
+  --text-sm:  13px;
+  --text-base:14px;
+  --text-md:  15px;
+  --text-lg:  16px;
+  --text-xl:  18px;
+  --text-2xl: 22px;
+  --text-3xl: 26px;
+
+  /* --- Display scale (Space Grotesk) --- */
+  --display-sm: 32px;
+  --display-md: 40px;
+  --display-lg: 52px;
+  --display-xl: 68px;
+
+  /* --- Weights --- */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-black:    800; /* Hanken only — driver app emphasis */
+
+  /* --- Line heights --- */
+  --leading-none:    1;
+  --leading-tight:   1.12;
+  --leading-snug:    1.25;
+  --leading-normal:  1.45;
+  --leading-relaxed: 1.6;
+
+  /* --- Letter spacing --- */
+  --tracking-tighter: -0.03em;
+  --tracking-tight:   -0.015em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.02em;
+  --tracking-caps:    0.09em;  /* eyebrow / overline labels */
+  --tracking-mono:    0.01em;
+
+  /* --- Numeric features --- */
+  --font-feature-tnum: 'tnum' 1, 'lnum' 1; /* tabular lining numerals */
+}

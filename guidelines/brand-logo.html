@@ -1,0 +1,31 @@
+<!-- @dsCard group="Brand" viewport="700x180" name="Logo — tenant mark" subtitle="Per-tenant mark · ink on light, white on ink" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--canvas); font-family: var(--font-ui); }
+  .row { display: flex; gap: 16px; }
+  .panel { flex: 1; height: 138px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;
+           gap: 16px; border: 1px solid var(--border-subtle); }
+  .panel img { height: 104px; width: auto; }
+  .dark { background: var(--stone-900); border-color: transparent; }
+  .wm { display: flex; flex-direction: column; }
+  .wm .nm { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -.02em; }
+  .wm .tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: .04em; margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="panel">
+      <img src="../assets/logo/acme-ink.svg" alt="Acme Roll-Offs" />
+      <div class="wm"><span class="nm" style="color:var(--text-strong)">Acme Roll-Offs</span><span class="tag" style="color:var(--text-muted)">PLACEHOLDER</span></div>
+    </div>
+    <div class="panel dark">
+      <img src="../assets/logo/acme-white.svg" alt="Acme Roll-Offs" />
+      <div class="wm"><span class="nm" style="color:#fff">Acme Roll-Offs</span><span class="tag" style="color:var(--stone-400)">PLACEHOLDER</span></div>
+    </div>
+  </div>
+</body>
+</html>

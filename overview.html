@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RollOps Design System</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body { margin: 0; background: var(--canvas); color: var(--text-body); font-family: var(--font-ui); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 32px 64px; }
+  .hero { display: flex; align-items: center; gap: 20px; padding-bottom: 28px; border-bottom: 1px solid var(--border-subtle); }
+  .hero img { height: 72px; width: auto; }
+  .hero h1 { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: var(--text-strong); letter-spacing: -0.03em; margin: 0; }
+  .hero p { margin: 6px 0 0; font-size: 15px; color: var(--text-muted); max-width: 540px; line-height: 1.5; }
+  .tenant { margin-left: auto; text-align: right; font-family: var(--font-mono); font-size: 11px; color: var(--text-subtle); line-height: 1.6; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; background: var(--accent-500); }
+  .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--text-subtle); margin: 40px 0 16px; }
+  .palette { display: flex; gap: 7px; }
+  .palette .c { flex: 1; height: 52px; border-radius: var(--radius-md); border: 1px solid rgba(28,25,23,.07); }
+  .row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; height: 23px; padding: 0 10px 0 8px; border-radius: 999px;
+          font-size: 12px; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+  .pill .d { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .neutral { background: var(--stone-100); color: var(--stone-600); border-color: var(--stone-200); }
+  .info { background: var(--blue-tint); color: var(--blue-600); border-color: var(--blue-border); }
+  .success { background: var(--green-tint); color: var(--green-600); border-color: var(--green-border); }
+  .warning { background: var(--amber-tint); color: var(--amber-600); border-color: var(--amber-border); }
+  .danger { background: var(--red-tint); color: var(--red-600); border-color: var(--red-border); }
+  .type-row { display: flex; flex-direction: column; gap: 10px; }
+  .type-row .t { color: var(--text-strong); }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--border-subtle);
+          border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-xs);
+          transition: box-shadow .18s, transform .18s, border-color .18s; }
+  .card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); border-color: var(--border); }
+  .card h3 { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--text-strong); letter-spacing: -0.02em; margin: 0 0 4px; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+  .card .k { display: inline-block; margin-top: 11px; font-size: 13px; font-weight: 600; color: var(--text-accent); }
+  .note { margin-top: 40px; padding: 14px 16px; background: var(--accent-tint); border: 1px solid var(--accent-tint-border);
+          border-radius: var(--radius-lg); font-size: 13px; color: var(--text-body); line-height: 1.55; }
+  .note code { font-family: var(--font-mono); color: var(--text-accent); }
+  .foot { margin-top: 28px; font-size: 12px; color: var(--text-subtle); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="assets/logo/acme-ink.svg" alt="Acme Roll-Offs" />
+    <div>
+      <h1>RollOps Design System</h1>
+      <p>The visual language for a roll-off dumpster operations platform — a light command console for the office, a sunlight-readable view for the field.</p>
+    </div>
+    <div class="tenant">
+      <div class="chip"><span class="sw"></span>ACME ROLL-OFFS</div>
+      <div>--accent-base · #F97316</div>
+    </div>
+  </div>
+
+  <div class="eyebrow">Palette — warm stone + per-tenant accent</div>
+  <div class="palette">
+    <div class="c" style="background:var(--stone-100)"></div>
+    <div class="c" style="background:var(--stone-200)"></div>
+    <div class="c" style="background:var(--stone-300)"></div>
+    <div class="c" style="background:var(--stone-500)"></div>
+    <div class="c" style="background:var(--stone-700)"></div>
+    <div class="c" style="background:var(--stone-900)"></div>
+    <div class="c" style="background:var(--accent-300)"></div>
+    <div class="c" style="background:var(--accent-500);border-color:var(--accent-600)"></div>
+    <div class="c" style="background:var(--accent-700)"></div>
+  </div>
+
+  <div class="eyebrow">Type — three families, strict roles</div>
+  <div class="type-row">
+    <span class="t" style="font-family:var(--font-display);font-size:26px;font-weight:600;letter-spacing:-.02em">Space Grotesk — display &amp; numerals · 6.2 tons</span>
+    <span class="t" style="font-family:var(--font-ui);font-size:18px;font-weight:500">Hanken Grotesk — all UI text and labels</span>
+    <span class="t" style="font-family:var(--font-mono);font-size:16px;letter-spacing:.01em">JetBrains Mono — RO-2240 · JOB-1184 · 0.8 mi</span>
+  </div>
+
+  <div class="eyebrow">Status language — soft pills, small dots</div>
+  <div class="row">
+    <span class="pill neutral"><span class="d"></span>Scheduled</span>
+    <span class="pill info"><span class="d"></span>En route</span>
+    <span class="pill success"><span class="d"></span>Available</span>
+    <span class="pill warning"><span class="d"></span>Watch</span>
+    <span class="pill danger"><span class="d"></span>Overdue</span>
+  </div>
+
+  <div class="eyebrow">What's inside</div>
+  <div class="cards">
+    <a class="card" href="ui_kits/dispatch-console/index.html">
+      <h3>Dispatch Console</h3>
+      <p>The light office command center — today's runs, ⌘K natural-language entry, one-tap smart-assign, and the ambient watch insight.</p>
+      <span class="k">Open kit →</span>
+    </a>
+    <a class="card" href="ui_kits/driver-app/index.html">
+      <h3>Driver App</h3>
+      <p>The field route runner in an iPhone frame — high-contrast, large targets, step a stop from Start drive to Mark complete.</p>
+      <span class="k">Open kit →</span>
+    </a>
+    <a class="card" href="readme.md">
+      <h3>Design guide</h3>
+      <p>Content fundamentals, visual foundations, iconography, and the full token + component manifest.</p>
+      <span class="k">Read README →</span>
+    </a>
+    <a class="card" href="guidelines/brand-status.html">
+      <h3>Foundations</h3>
+      <p>22 components and 18 specimen cards (color, type, spacing, brand) populate the Design System tab.</p>
+      <span class="k">View a card →</span>
+    </a>
+  </div>
+
+  <div class="note">
+    <strong>Multi-tenant by design.</strong> Set <code>--accent-base</code> on <code>:root</code> and swap the logo to re-theme any operator — the accent ramp, focus rings, and AI accents all re-derive. Everything else stays constant.
+  </div>
+  <div class="foot">
+    Components &amp; kits render on the Design System tab and via <code style="font-family:var(--font-mono)">_ds_bundle.js</code> (built automatically). Webfonts load from Google Fonts CDN — send <code style="font-family:var(--font-mono)">.woff2</code> files to self-host. Icons: Lucide.
+  </div>
+</div>
+</body>
+</html>

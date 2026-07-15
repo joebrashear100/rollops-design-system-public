@@ -1,0 +1,31 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Status tints" subtitle="Soft fills + hairline borders — never loud badges" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--canvas); font-family: var(--font-ui); }
+  .row { display: flex; gap: 10px; }
+  .tile { flex: 1; border-radius: var(--radius-md); padding: 11px 12px; display: flex; flex-direction: column; gap: 9px; }
+  .top { display: flex; align-items: center; gap: 7px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .nm { font-size: 12px; font-weight: 700; letter-spacing: -0.01em; }
+  .hex { font-family: var(--font-mono); font-size: 10px; opacity: .8; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="tile" style="background:var(--stone-100);border:1px solid var(--stone-200);color:var(--stone-600)">
+      <div class="top"><span class="dot" style="background:var(--stone-400)"></span><span class="nm">Neutral</span></div><span class="hex">scheduled · idle</span></div>
+    <div class="tile" style="background:var(--blue-tint);border:1px solid var(--blue-border);color:var(--blue-600)">
+      <div class="top"><span class="dot" style="background:var(--blue-500)"></span><span class="nm">Info</span></div><span class="hex">en route · on site</span></div>
+    <div class="tile" style="background:var(--green-tint);border:1px solid var(--green-border);color:var(--green-600)">
+      <div class="top"><span class="dot" style="background:var(--green-500)"></span><span class="nm">Success</span></div><span class="hex">available · done</span></div>
+    <div class="tile" style="background:var(--amber-tint);border:1px solid var(--amber-border);color:var(--amber-600)">
+      <div class="top"><span class="dot" style="background:var(--amber-500)"></span><span class="nm">Warning</span></div><span class="hex">watch · due soon</span></div>
+    <div class="tile" style="background:var(--red-tint);border:1px solid var(--red-border);color:var(--red-600)">
+      <div class="top"><span class="dot" style="background:var(--red-500)"></span><span class="nm">Danger</span></div><span class="hex">overdue · alert</span></div>
+  </div>
+</body>
+</html>

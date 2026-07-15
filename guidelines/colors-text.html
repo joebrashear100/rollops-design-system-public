@@ -1,0 +1,38 @@
+<!-- @dsCard group="Colors" viewport="700x158" name="Text & borders" subtitle="Five text roles, three border weights" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--canvas); font-family: var(--font-ui); display: flex; gap: 28px; }
+  .col { flex: 1; }
+  .h { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-caps);
+       color: var(--text-subtle); margin-bottom: 12px; }
+  .line { font-size: 15px; margin-bottom: 7px; display: flex; align-items: baseline; gap: 8px; }
+  .tok { font-family: var(--font-mono); font-size: 10px; color: var(--text-subtle); }
+  .brow { display: flex; flex-direction: column; gap: 12px; }
+  .b { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted); }
+  .bar { width: 120px; height: 0; }
+</style>
+</head>
+<body>
+  <div class="col">
+    <div class="h">Text</div>
+    <div class="line" style="color:var(--text-strong);font-weight:600">Strong <span class="tok">--text-strong</span></div>
+    <div class="line" style="color:var(--text-body)">Body <span class="tok">--text-body</span></div>
+    <div class="line" style="color:var(--text-muted)">Muted <span class="tok">--text-muted</span></div>
+    <div class="line" style="color:var(--text-subtle)">Subtle <span class="tok">--text-subtle</span></div>
+    <div class="line" style="color:var(--text-accent);font-weight:600">Accent <span class="tok">--text-accent</span></div>
+  </div>
+  <div class="col">
+    <div class="h">Borders</div>
+    <div class="brow">
+      <div class="b"><span class="bar" style="border-top:1px solid var(--border-subtle)"></span>subtle · hairline</div>
+      <div class="b"><span class="bar" style="border-top:1px solid var(--border)"></span>border · default</div>
+      <div class="b"><span class="bar" style="border-top:1px solid var(--border-strong)"></span>strong</div>
+      <div class="b"><span class="bar" style="border-top:2px solid var(--border-accent)"></span>accent</div>
+    </div>
+  </div>
+</body>
+</html>

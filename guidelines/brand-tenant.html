@@ -1,0 +1,38 @@
+<!-- @dsCard group="Brand" viewport="700x182" name="Per-tenant accent" subtitle="Same system, swapped accent — everything else holds" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--canvas); font-family: var(--font-ui); }
+  .row { display: flex; gap: 16px; }
+  .tenant { flex: 1; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+            padding: 14px; box-shadow: var(--shadow-xs); }
+  .hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .who { font-size: 12px; font-weight: 700; color: var(--text-strong); }
+  .hex { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .ui { display: flex; align-items: center; gap: 10px; }
+  .btn { height: 34px; padding: 0 14px; border-radius: var(--radius-md); color: #fff; font-weight: 600; font-size: 13px;
+         display: inline-flex; align-items: center; background: var(--a); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 10px 0 8px; border-radius: 999px;
+          font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--a) 12%, #fff);
+          color: color-mix(in srgb, var(--a) 72%, #1c1917); border: 1px solid color-mix(in srgb, var(--a) 24%, #fff); }
+  .pill .d { width: 6px; height: 6px; border-radius: 50%; background: var(--a); }
+  .stat { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: -.02em; color: var(--text-strong); margin-left: auto; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="tenant" style="--a:#f97316">
+      <div class="hdr"><span class="who">Acme Roll-Offs</span><span class="hex">--accent-base · #F97316</span></div>
+      <div class="ui"><span class="btn">New job</span><span class="pill"><span class="d"></span>Priority</span><span class="stat">94%</span></div>
+    </div>
+    <div class="tenant" style="--a:#2f6f8f">
+      <div class="hdr"><span class="who">Operator B</span><span class="hex">--accent-base · #2F6F8F</span></div>
+      <div class="ui"><span class="btn">New job</span><span class="pill"><span class="d"></span>Priority</span><span class="stat">94%</span></div>
+    </div>
+  </div>
+  <p style="margin:14px 0 0;font-size:12px;color:var(--text-muted)">Set <code style="font-family:var(--font-mono);color:var(--text-accent)">--accent-base</code> on <code style="font-family:var(--font-mono)">:root</code> + swap the logo. Neutrals, type, spacing and status hues stay identical.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!-- @dsCard group="Spacing" viewport="700x160" name="Elevation" subtitle="Hairline-first — shadows stay a whisper" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 24px 20px; background: var(--canvas); font-family: var(--font-ui); }
+  .row { display: flex; gap: 22px; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 11px; }
+  .box { width: 92px; height: 64px; background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); }
+  .l { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-xs)"></div><span class="l">xs</span></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-sm)"></div><span class="l">sm</span></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-md);border-color:transparent"></div><span class="l">md</span></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-lg);border-color:transparent"></div><span class="l">lg · popover</span></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-xl);border-color:transparent"></div><span class="l">xl · modal</span></div>
+  </div>
+</body>
+</html>

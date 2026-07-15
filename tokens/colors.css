@@ -1,0 +1,104 @@
+/* ------------------------------------------------------------------
+   RollOps — Color tokens
+   Warm-neutral "stone" spine carries structure; a single per-tenant
+   accent provides identity. Status uses soft tinted pills + dots.
+
+   PER-TENANT: override --accent-base (and the logo asset). The whole
+   accent ramp is derived from it via color-mix, so swapping one value
+   re-themes every operator. Everything else stays constant.
+   ------------------------------------------------------------------ */
+:root {
+  /* --- Neutral spine (warm stone) --- */
+  --stone-50:  #fafaf9;   /* app canvas */
+  --stone-100: #f5f5f4;
+  --stone-150: #efedeb;   /* hover wash / sunken */
+  --stone-200: #e7e5e4;   /* hairline borders */
+  --stone-300: #d6d3d1;   /* stronger borders */
+  --stone-400: #a8a29e;   /* subtle text, disabled */
+  --stone-500: #78716c;   /* muted text */
+  --stone-600: #57534e;
+  --stone-700: #44403c;   /* body text */
+  --stone-800: #292524;
+  --stone-900: #1c1917;   /* headings / ink */
+  --stone-950: #0c0a09;
+
+  /* --- Accent (per-tenant; placeholder default = orange) --- */
+  --accent-base: #f97316;                                              /* ← swap per operator */
+  --accent-50:  color-mix(in srgb, var(--accent-base)  7%, #ffffff);
+  --accent-100: color-mix(in srgb, var(--accent-base) 15%, #ffffff);
+  --accent-200: color-mix(in srgb, var(--accent-base) 34%, #ffffff);
+  --accent-300: color-mix(in srgb, var(--accent-base) 56%, #ffffff);
+  --accent-400: color-mix(in srgb, var(--accent-base) 78%, #ffffff);
+  --accent-500: var(--accent-base);
+  --accent-600: color-mix(in srgb, var(--accent-base) 86%, var(--stone-900));
+  --accent-700: color-mix(in srgb, var(--accent-base) 68%, var(--stone-900));
+  --accent-800: color-mix(in srgb, var(--accent-base) 50%, var(--stone-900));
+  --accent-900: color-mix(in srgb, var(--accent-base) 36%, var(--stone-900));
+
+  /* --- Status hues (fixed across tenants) --- */
+  /* Available / complete / go */
+  --green-500: #1f8a5b;
+  --green-600: #15784e;
+  --green-tint: #e8f4ee;
+  --green-border: #c4e6d4;
+  /* Active / en-route / on-site / info */
+  --blue-500: #2a6fb0;
+  --blue-600: #245f97;
+  --blue-tint: #e9f1f9;
+  --blue-border: #c9def1;
+  /* Caution / watch (gold — deliberately off the orange accent) */
+  --amber-500: #ad7611;
+  --amber-600: #8f610e;
+  --amber-tint: #faf2da;
+  --amber-border: #ecdaa6;
+  /* Alert / overdue / error */
+  --red-500: #c23a2c;
+  --red-600: #a5301f;
+  --red-tint: #fbeae7;
+  --red-border: #f2cec8;
+
+  /* --- Semantic surfaces --- */
+  --canvas:           var(--stone-50);
+  --surface:          #ffffff;          /* cards, panels, menus */
+  --surface-sunken:   var(--stone-100); /* wells, table headers */
+  --surface-hover:    var(--stone-100);
+  --surface-active:   var(--stone-150);
+  --surface-inverse:  var(--stone-900);
+
+  /* --- Borders --- */
+  --border-subtle:  var(--stone-200);   /* default hairline */
+  --border:         var(--stone-300);
+  --border-strong:  var(--stone-400);
+  --border-accent:  var(--accent-500);
+
+  /* --- Text --- */
+  --text-strong:   var(--stone-900);
+  --text-body:     var(--stone-700);
+  --text-muted:    var(--stone-500);
+  --text-subtle:   var(--stone-400);
+  --text-inverse:  #ffffff;
+  --text-accent:   var(--accent-700);   /* accent as readable text on light */
+  --text-on-accent:#ffffff;
+
+  /* --- Interactive accent aliases --- */
+  --accent:         var(--accent-500);
+  --accent-hover:   var(--accent-600);
+  --accent-active:  var(--accent-700);
+  --accent-tint:    var(--accent-50);
+  --accent-tint-border: var(--accent-100);
+  --focus-ring-color: color-mix(in srgb, var(--accent-base) 32%, transparent);
+}
+
+/* Field surface (driver app): crank contrast + saturation for sunlight.
+   Apply data-surface="field" on a root container. */
+[data-surface="field"] {
+  --text-strong: var(--stone-950);
+  --text-body:   var(--stone-800);
+  --text-muted:  var(--stone-600);
+  --border-subtle: var(--stone-300);
+  --border:        var(--stone-400);
+  --green-500: #157a4d;
+  --blue-500:  #1f5f9e;
+  --amber-500: #94620b;
+  --red-500:   #b32f22;
+}

@@ -1,0 +1,28 @@
+<!-- @dsCard group="Spacing" viewport="700x150" name="Radius scale" subtitle="Restrained corners — cards 10px, pills full" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--canvas); font-family: var(--font-ui); }
+  .row { display: flex; gap: 16px; align-items: flex-end; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+  .box { width: 60px; height: 60px; background: var(--surface); border: 1px solid var(--border);
+         box-shadow: var(--shadow-xs); }
+  .l { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-align: center; }
+  .l b { display: block; color: var(--text-strong); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="item"><div class="box" style="border-radius:var(--radius-xs)"></div><span class="l"><b>xs</b>4</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-sm)"></div><span class="l"><b>sm</b>6</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-md)"></div><span class="l"><b>md</b>8</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-lg)"></div><span class="l"><b>lg</b>10</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-xl)"></div><span class="l"><b>xl</b>14</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-2xl)"></div><span class="l"><b>2xl</b>18</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-full);width:90px"></div><span class="l"><b>full</b>pill</span></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132" role="img" aria-label="Acme Roll-Offs">
+  <title>Acme Roll-Offs — placeholder tenant mark</title>
+  <!-- Placeholder per-tenant mark. Swap for the operator's real logo. -->
+  <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- roll-off container, profile view -->
+    <path d="M18 74 L30 36 L102 36 L96 74 Z" />
+    <path d="M18 74 L96 74" />
+    <path d="M45 36 L41 74 M63 36 L61 74 M81 36 L81 74" stroke-width="3" opacity="0.5" />
+    <!-- hook arm + wheels -->
+    <path d="M30 36 L14 52 L14 84" stroke-width="4" />
+  </g>
+  <g fill="#ffffff">
+    <circle cx="36" cy="86" r="7" />
+    <circle cx="84" cy="86" r="7" />
+  </g>
+  <text x="60" y="112" text-anchor="middle" font-family="'Space Grotesk','Hanken Grotesk',ui-sans-serif,system-ui,sans-serif"
+        font-size="20" font-weight="700" letter-spacing="-0.02em" fill="#ffffff">ACME</text>
+  <text x="60" y="126" text-anchor="middle" font-family="'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif"
+        font-size="9" font-weight="600" letter-spacing="0.14em" fill="#d6d3d1">ROLL-OFFS</text>
+</svg>
